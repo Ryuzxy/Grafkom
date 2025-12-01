@@ -6,7 +6,7 @@ from config import OBJECTS, SHAPE_COLORS, QUESTION_TIME
 
 class PuzzleQuestion:
     def __init__(self, target_shape, target_color, correct_object, options):
-        self.target_shape = target_shape  # 'circle', 'square', 'triangle'
+        self.target_shape = target_shape 
         self.target_color = target_color  # RGB tuple
         self.correct_object = correct_object
         self.options = options  # List of object names
@@ -45,7 +45,7 @@ class GameLogic:
     def generate_new_question(self):
         """Generate a new random question"""
         # Random target shape and color
-        target_shape = random.choice(['circle', 'square', 'triangle'])
+        target_shape = random.choice(['circle', 'square', 'triangle', 'rectangle', 'star', 'heart', 'hexagon'])
         target_color = random.choice(SHAPE_COLORS)
         
         # Find correct object for this shape
@@ -61,6 +61,20 @@ class GameLogic:
         
         self.current_question = PuzzleQuestion(target_shape, target_color, correct_object, options)
         self.feedback = ""
+
+    def reset(self):
+        """Reset core game state (score, streak, questions, feedback)."""
+        self.score = 0
+        self.feedback = ""
+        self.feedback_timer = 0
+        self.correct_streak = 0
+        self.questions_answered = 0
+        self.current_question = None
+
+    def start_new_game(self):
+        """Convenience to reset and start."""
+        self.reset()
+        self.generate_new_question()
     
     def handle_answer(self, selected_object):
         """Handle player's answer and return if correct"""
@@ -80,7 +94,7 @@ class GameLogic:
             else:
                 self.correct_streak = 0
                 correct_shape = OBJECTS[self.current_question.correct_object]
-                shape_names = {'circle': 'lingkaran', 'square': 'persegi', 'triangle': 'segitiga'}
+                shape_names = {'circle': 'lingkaran', 'square': 'persegi', 'triangle': 'segitiga', 'rectangle': 'persegi panjang', 'star': 'bintang', 'heart': 'hati', 'hexagon': 'segienam'}
                 self.feedback = f"Coba lagi! Bentuknya {shape_names[correct_shape]}, lho!"
             
             self.feedback_timer = 3.0  # Show feedback for 3 seconds
